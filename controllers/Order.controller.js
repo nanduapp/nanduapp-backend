@@ -284,9 +284,9 @@ exports.createOrder = async (req, res) => {
       razorpay_payment_id,
     });
 
-    // Set the delivery date to 7 days after the order date
+    // Set the delivery date 1 day after the order date
     const deliveryDate = new Date();
-    deliveryDate.setDate(deliveryDate.getDate() + 7);
+    deliveryDate.setDate(deliveryDate.getDate() + 1);
     newOrder.deliveryDate = deliveryDate;
 
     newOrder = await newOrder.save();
